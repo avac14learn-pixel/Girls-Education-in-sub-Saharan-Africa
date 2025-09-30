@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Girls' Education Quiz</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; margin: 20px; padding-bottom: 100px; }
+    h1 { color: #4a148c; }
+    .question { margin-bottom: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 8px; }
+    .options label { display: block; margin-bottom: 8px; }
+    button { margin-top: 10px; background: #4a148c; color: #fff; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #6a1b9a; }
+    .explanation { margin-top: 10px; padding: 10px; background: #f5f5f5; border-left: 4px solid #4a148c; display: none; }
+    .correct { color: green; font-weight: bold; }
+    .incorrect { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Girls' Education Quiz</h1>
+
+  <div id="quiz"></div>
+
+  <h2>Take Action Now!</h2>
+  <p>Millions of girls in sub-Saharan Africa and around the world are missing school everyday because of factors such as poverty, early marriage, lack of basic menstrual supplies and many more. Education is a universal human right, yet millions struggle to access it. If you would like to help, please sign these petitions to fight for girls’ education:</p>
+
+  <ul>
+    <li><strong>Worldwide:</strong> Support global initiatives to ensure every girl has access to school. 
+      <a href="https://www.mercycorps.org/petition/take-action-today-help-keep-girls-school" target="_blank">Sign the Petition for Girls’ Education Worldwide</a> — Helps fund programs and policies that keep girls in school and learning safely.
+    </li>
+    <li><strong>Africa-focused:</strong> Push for stronger policies, funding, and programs that keep African girls in school. 
+      <a href="https://bakhitaafrica.org/sign-the-petition/" target="_blank">Sign the Petition for Girls’ Education in Africa</a> — Calls on African governments to implement gender-sensitive reforms and provide equitable access to education.
+    </li>
+  </ul>
+
+  <p>Every signature helps to empower girls through education.</p>
+
+  <p>You can also support girls’ education by following or donating to these organisations:</p>
+  <ul>
+    <li><a href="https://www.instagram.com/tusaiweyana/?hl=en" target="_blank">YANA, You are not alone</a></li>
+    <li><a href="https://littledressesforafrica.org/" target="_blank">Little Dresses for Africa</a></li>
+    <li><a href="https://www.africangirlshope.org/?gad_source=1&gad_campaignid=18901187666&gbraid=0AAAAAo_3ce4U9OX1z4zTfjfjRhcQBGvQj&gclid=CjwKCAjw_-3GBhAYEiwAjh9fUHaFX2csp9ixc_dcVM8l6u5TlDKaO9-MyA_j_CqSnOY5qub1KoKiOBoClVMQAvD_BwE" target="_blank">African Girls Hope Foundation</a></li>
+    <li><a href="https://camfed.org/can/pledge/?gad_source=1&gad_campaignid=22643581143&gbraid=0AAAAApDyo2t2LBv2-ekZsNYo1h4PFUBo-&gclid=CjwKCAjw_-3GBhAYEiwAjh9fUMldMa49RdPbB2vcGmEK7DQwMeR8nP2ssTIyyBmy_z7MKBS0YfHCghoCDzwQAvD_BwE" target="_blank">Camfed Ghana</a></li>
+  </ul>
+
+  <script>
+    const quizData = [
+      {
+        question: "How many children are out of school in sub-Saharan Africa?",
+        options: ["10 million", "35 million", "98 million", "150 million"],
+        answer: "98 million",
+        explanation: "Sub-Saharan Africa is not only the region with the highest out-of-school population but also the only region where this population is growing. Since 2009, the out-of-school population has increased by 20 million, reaching 98 million in 2021 (UNESCO UIS, 2022).",
+        reference: "New estimation confirms out-of-school population is ... UNESCO Institute for Statistics (UIS). (2022, September). https://uis.unesco.org/sites/default/files/documents/new-estimation.pdf"
+      },
+      {
+        question: "What fraction of girls in sub-Saharan Africa miss school during their menstrual cycle because they don't have access to adequate menstrual supplies or facilities?",
+        options: ["1 in 3", "1 in 10", "1 in 2", "1 in 100"],
+        answer: "1 in 10",
+        explanation: "A UNESCO report estimates that one in ten girls in Sub-Saharan Africa misses school during their menstrual cycle (Lusk-Stover et al., 2016).",
+        reference: "Lusk-Stover, O., Rop, R., Tinsley, E., & Samah Rabie, T. (2016, June 27). Globally, periods are causing girls to be absent from school. World Bank Blogs. https://blogs.worldbank.org/en/education/globally-periods-are-causing-girls-be-absent-school<br><br>Supporting girls’ menstruation to improve their attendance in class. Action Education. (2023, May 24). https://action-education.org/en/menstruation-benin/"
+      },
+      {
+        question: "In sub-Saharan Africa, girls who miss school because of their periods may end up missing roughly what percent of the school year?",
+        options: ["5%", "10%", "20%", "40%"],
+        answer: "20%",
+        explanation: "Girls missing school for menstruation can lose up to about 20% of the school year due to absences caused by a lack of supplies, dignified facilities, etc. “As a result, they are sometimes forced to drop out of school completely each month as soon as their periods start, because managing this period becomes a source of constraints and problems for them, due to a lack of information, adequate infrastructure and easily accessible hygiene products (Action Education, 2023).”",
+        reference: "Supporting girls’ menstruation to improve their attendance in class. Action Education. (2023, May 24). https://action-education.org/en/menstruation-benin/<br><br>Lusk-Stover, O., Rop, R., Tinsley, E., & Samah Rabie, T. (2016, June 27). Globally, periods are causing girls to be absent from school. World Bank Blogs. https://blogs.worldbank.org/en/education/globally-periods-are-causing-girls-be-absent-school<br><br>Nkomo, S., & T. Chibwe, L. (2024, November 20). Expert opinion: Prioritising menstrual health will empower girls to stay in school, gain confidence and Dream Bigger: University of Pretoria. https://www.up.ac.za/news/post_3276662-expert-opinion-prioritising-menstrual-health-will-empower-girls-to-stay-in-school-gain-confidence-and-dream-bigger"
+      },
+      {
+        question: "What percent of schools in sub-Saharan Africa have inadequate toilets (or lack adequate WASH facilities) for girls to manage menstruation properly?",
+        options: ["~10%", "~25%", "~50%", "~75%", "~90%"],
+        answer: "~50%",
+        explanation: "About half the schools in sub-Saharan Africa have inadequate toilet/sanitation facilities for managing menstruation (lack of privacy, separate toilets, water, toilets, disposal bins, etc). This means that even the students who have access to menstrual products, cannot all go to school during their period because half the schools are inadequate for managing menstruation.",
+        reference: "World Health Organization. (2024, May 28). Global report reveals major gaps in menstrual health and hygiene in schools. https://www.who.int/news/item/28-05-2024-global-report-reveals-major-gaps-in-menstrual-health-and-hygiene-in-schools<br><br>New Data reveals over 200 million children don’t have a toilet at school – leaving girls no way of managing their period | Wateraid Canada. WaterAid. (2024, May 28). https://www.wateraid.org/ca/media/new-data-reveals-over-200-million-children-dont-have-a-toilet-at-school-leaving-girls-no-way"
+      },
+      {
+        question: "In South Africa, which of these was a major reason given by female learners (aged 7–18) for not attending school in 2022?",
+        options: ["Cost", "Family commitments", "Peer bullying", "Transportation problems"],
+        answer: "Family commitments",
+        explanation: "In 2022, about 12.1% of female learners aged 7-18 said family commitments were the reason they were not attending school. This is a much higher rate than the 0.2% of males who cited family commitments as their reason for not going to school.",
+        reference: "South Africa: Reasons for not attending school, by gender. Statista. (2025, June 3). https://www.statista.com/statistics/1114991/gender-distribution-of-youth-not-attending-educational-institutions-in-south-africa-by-reasons-given/?srsltid=AfmBOooVUKRbQ1uVh3QarhF0oJ3epzYd5pBMrZo14fA5z6C6JCsdGmoI"
+      },
+      {
+        question: "What is the annual cost of sending a child to school in Uganda? (USD)",
+        options: ["Free", "$54", "$122", "$168"],
+        answer: "$168",
+        explanation: "The cost of sending a child to school in Uganda varies from US$168 for government schools to US$420-680 for private schools. At the same time, more than 60 percent of adults in Uganda are very worried about school fees; for 40 percent of adults, school fees are the biggest source of financial worry (Klapper, Panchamia, 2023).",
+        reference: "Laura Klapper and Mansi Vipin Panchamia. (2023, March 13). The high price of education in Sub-Saharan Africa. World Bank Blogs. https://blogs.worldbank.org/en/developmenttalk/high-price-education-sub-saharan-africa"
+      },
+      {
+        question: "Most women affected by child marriage also end up dropping out of school.",
+        options: ["True", "False"],
+        answer: "True",
+        explanation: "Girls who marry young often drop out of school and face physical risks, especially during pregnancy. Due to the social, health and economic impacts of child marriage, the practice is a major obstacle to sustainable development (UNICEF, n.d.).",
+        reference: "UNICEF.(n.d.) Child marriage Key Result for Children. https://www.unicef.org/wca/child-marriage#:~:text=Child%20marriage%20is%20a%20human,physical%20risks%2C%20especially%20during%20pregnancy.<br><br>Victoria Egbetayo, Yvette Kathurima Muhia (2020, January 14) Child marriage and the education crisis in Africa: Where do we go from here? Global Partnership. https://www.globalpartnership.org/blog/child-marriage-and-education-crisis-africa-where-do-we-go-here"
+      },
+      {
+        question: "Families prioritize sending their sons to school over their daughters.",
+        options: ["True", "False"],
+        answer: "True",
+        explanation: "Due to overwhelming cultural norms, many countries in Africa prioritize sending their sons to school as opposed to their daughters. This stems from differing cultural expectations and parents in poverty not being able to send both children to school.",
+        reference: "Asante Africa Foundation. (n.d.) Why Every Girl Deserves an Education: Addressing Gender Disparity in Africa. https://asanteafrica.org/why-every-girl-deserves-an-education-addressing-gender-disparity-in-africa/"
+      },
+      {
+        question: "How many Sub-Saharan African countries have programs that offer free secondary education?",
+        options: ["9 countries", "15 countries", "28 countries", "37 countries"],
+        answer: "9 countries",
+        explanation: "South Africa, Rwanda, and Kenya have had policies that contributed to free secondary education for quite some time; however, Ghana, Malawi, Sierra Leone, Madagascar, Togo, and Zambia have all followed suit in recent years, furthering the number of students in school across Africa.",
+        reference: "Rob Gruijters (2023, May 31). Free secondary education in African countries is on the rise - but is it the best policy? What the evidence says. The Conversation. https://theconversation.com/free-secondary-education-in-african-countries-is-on-the-rise-but-is-it-the-best-policy-what-the-evidence-says-204924"
+      },
+      {
+        question: "How many girls of secondary school age remain out of school in sub-Saharan Africa?",
+        options: ["11 million", "26 million", "34 million", "50 million"],
+        answer: "34 million",
+        explanation: "More girls are in school now than ever before, yet across sub-Saharan Africa, approximately 34 million adolescent girls of secondary school age remain out of school. Girls are also less likely than boys to complete secondary education, often due to child marriage, early pregnancy, and domestic responsibilities (Hassani, 2024).",
+        reference: "Hassani, U. (2024, April 19). A critical moment to prioritize girls’ secondary education in Sub-Saharan africa. World Bank Blogs. https://blogs.worldbank.org/en/nasikiliza/critical-moment-to-prioritize-girls-secondary-education-in-sub-saharan-africa-afe-0424"
+      },
+      {
+        question: "How does gender-based violence affect girls’ access to school?",
+        options: ["Motivates girls to attend school", "Has no significant impact", "Fosters unhealthy relationships between peers", "Leads to unwanted pregnancies, poor mental health, and higher drop-out rates"],
+        answer: "Leads to unwanted pregnancies, poor mental health, and higher drop-out rates",
+        explanation: "SRGBV (School Related Gender-Based Violence) leads to numerous effects on young women, often leading to poor mental health, unwanted pregnancies, PTSD, and STIs. These negative aspects tend to lead girls to underperform and drop out.",
+        reference: "Aggrey Ambali, Justina Dugbazah, Barbara Glover, Bhekani Mbuli, Chifundo Kungade, Nhlawulo Shikwambane (2023, May 29). Combating School-Related Gender-Based Violence In Africa Using Digital Technologies. AUDA-NEPAD."
+      }
+    ];
+
+    const quizContainer = document.getElementById('quiz');
+
+    quizData.forEach((q, index) => {
+      const qDiv = document.createElement('div');
+      qDiv.className = 'question';
+      qDiv.innerHTML = `<p><strong>Question ${index + 1}:</strong> ${q.question}</p>`;
+
+      const optionsDiv = document.createElement('div');
+      optionsDiv.className = 'options';
+      q.options.forEach(option => {
+        const label = document.createElement('label');
+        label.innerHTML = `<input type="radio" name="q${index}" value="${option}"> ${option}`;
+        optionsDiv.appendChild(label);
+      });
+
+      const button = document.createElement('button');
+      button.innerText = 'Check Answer';
+
+      const explanationDiv = document.createElement('div');
+      explanationDiv.className = 'explanation';
+
+      button.addEventListener('click', () => {
+        const selected = document.querySelector(`input[name=q${index}]:checked`);
+        if (!selected) {
+          alert('Please select an answer.');
+          return;
+        }
+        if (selected.value === q.answer) {
+          explanationDiv.innerHTML = `<p class='correct'>Correct!</p><p>${q.explanation}</p><p><strong>Reference:</strong> ${q.reference}</p>`;
+        } else {
+          explanationDiv.innerHTML = `<p class='incorrect'>Incorrect. The correct answer is: ${q.answer}</p><p>${q.explanation}</p><p><strong>Reference:</strong> ${q.reference}</p>`;
+        }
+        explanationDiv.style.display = 'block';
+      });
+
+      qDiv.appendChild(optionsDiv);
+      qDiv.appendChild(button);
+      qDiv.appendChild(explanationDiv);
+      quizContainer.appendChild(qDiv);
+    });
+  </script>
+</body>
+</html>
